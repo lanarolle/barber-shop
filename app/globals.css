@@ -1,26 +1,302 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --foreground-rgb: 237, 237, 237;
+  --background-start-rgb: 10, 10, 10;
+  --background-end-rgb: 18, 18, 18;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+}
+
+.page-shell {
+  background: radial-gradient(1200px 600px at 20% -10%, rgba(197, 160, 89, 0.08), transparent 60%),
+    radial-gradient(1000px 500px at 90% 10%, rgba(255, 255, 255, 0.05), transparent 55%),
+    linear-gradient(180deg, #0a0a0a 0%, #111111 55%, #0a0a0a 100%);
+}
+
+.soft-grain {
+  position: relative;
+}
+
+.soft-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.25;
+  mix-blend-mode: screen;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.03) 1px, transparent 1px, transparent 2px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.02) 1px, transparent 1px, transparent 2px);
+}
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: fadeUp 0.9s ease-out forwards;
+}
+
+.fade-up.delay-1 { animation-delay: 0.15s; }
+.fade-up.delay-2 { animation-delay: 0.3s; }
+.fade-up.delay-3 { animation-delay: 0.45s; }
+
+.float-slow {
+  animation: floatSlow 10s ease-in-out infinite;
+}
+
+.float-slow.delay-1 { animation-delay: 1.2s; }
+
+.image-zoom {
+  transform: scale(1.03);
+  transition: transform 1.2s ease;
+}
+
+.image-zoom:hover {
+  transform: scale(1.1);
+}
+
+.card-pop {
+  transition: transform 0.6s ease, box-shadow 0.6s ease, border-color 0.6s ease;
+}
+
+.card-pop:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+}
+
+.text-glow {
+  text-shadow: 0 0 18px rgba(197, 160, 89, 0.35);
+}
+
+.shimmer-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-button::after {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -30%;
+  width: 60%;
+  height: 220%;
+  background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.35) 45%, transparent 100%);
+  transform: translateX(-140%);
+  animation: shimmer 3.2s ease-in-out infinite;
+}
+
+.gradient-orb {
+  background: radial-gradient(circle at 30% 30%, rgba(197, 160, 89, 0.35), transparent 65%);
+  box-shadow: 0 0 60px rgba(197, 160, 89, 0.2);
+  filter: blur(0.2px);
+}
+
+.pulse-glow {
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+.glow-border {
+  position: relative;
+  border: 2px solid rgba(197, 160, 89, 0.3);
+  animation: glowBorder 2.5s ease-in-out infinite;
+}
+
+.slide-in-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  animation: slideInLeft 0.8s ease-out forwards;
+}
+
+.slide-in-right {
+  opacity: 0;
+  transform: translateX(40px);
+  animation: slideInRight 0.8s ease-out forwards;
+}
+
+.scale-in {
+  opacity: 0;
+  transform: scale(0.9);
+  animation: scaleIn 0.7s ease-out forwards;
+}
+
+.bounce-in {
+  animation: bounceIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+  opacity: 0;
+}
+
+.rotate-in {
+  opacity: 0;
+  transform: rotate(-5deg) scale(0.95);
+  animation: rotateIn 0.9s ease-out forwards;
+}
+
+.blur-fade {
+  animation: blurFade 1.2s ease-out forwards;
+  opacity: 0;
+  filter: blur(10px);
+}
+
+.icon-pop {
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), 
+              filter 0.4s ease;
+}
+
+.icon-pop:hover {
+  transform: scale(1.3) rotate(5deg);
+  filter: drop-shadow(0 0 12px rgba(197, 160, 89, 0.6));
+}
+
+.button-glow {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.button-glow:hover {
+  box-shadow: 0 0 20px rgba(197, 160, 89, 0.5), 
+              inset 0 0 20px rgba(197, 160, 89, 0.1);
+}
+
+.section-reveal {
+  opacity: 0;
+  transform: translateY(60px);
+  animation: sectionReveal 1s ease-out forwards;
+}
+
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-140%); }
+  60% { transform: translateX(220%); }
+  100% { transform: translateX(220%); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { 
+    box-shadow: 0 0 20px rgba(197, 160, 89, 0.4), 0 0 60px rgba(197, 160, 89, 0.2);
+  }
+  50% { 
+    box-shadow: 0 0 40px rgba(197, 160, 89, 0.7), 0 0 80px rgba(197, 160, 89, 0.4);
+  }
+}
+
+@keyframes glowBorder {
+  0%, 100% { 
+    border-color: rgba(197, 160, 89, 0.3);
+    box-shadow: 0 0 10px rgba(197, 160, 89, 0.2);
+  }
+  50% { 
+    border-color: rgba(197, 160, 89, 0.7);
+    box-shadow: 0 0 30px rgba(197, 160, 89, 0.5);
+  }
+}
+
+@keyframes slideInLeft {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 1;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes rotateIn {
+  to {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes blurFade {
+  to {
+    opacity: 1;
+    filter: blur(0px);
+  }
+}
+
+@keyframes sectionReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up,
+  .float-slow,
+  .image-zoom,
+  .card-pop,
+  .shimmer-button::after {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Custom scrollbar for dark theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c5a059;
 }
